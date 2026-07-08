@@ -3,12 +3,16 @@
 یک **Single Page Application (SPA)** فارسی برای نمایش دوره‌ها، مقالات، مدرسین و پنل کاربری.  
 ساخته‌شده با **React 19**، **Vite 8**، **React Router 7** و **Tailwind CSS 4**.
 
+**مخزن GitHub:** [github.com/Rezamoham11/my-app](https://github.com/Rezamoham11/my-app)
+
 ---
 
 ## آخرین تغییرات
 
 | تاریخ | فایل | تغییر |
 |-------|------|-------|
+| ۱۴۰۵/۰۴/۱۷ | `README.md` | افزودن لینک GitHub و راهنمای Git |
+| ۱۴۰۵/۰۴/۱۷ | پروژه | اتصال به GitHub و push اولیه روی شاخه `main` |
 | ۱۴۰۵/۰۴/۱۶ | `src/pages/About.jsx` | حذف importهای استفاده‌نشده، جایگزینی `<main>` با `<section>` (جلوگیری از تگ تو در تو)، `flex-grow` → `grow` |
 | ۱۴۰۵/۰۴/۱۶ | `src/pages/Instructor.jsx` | حذف importهای استفاده‌نشده `React` و `NavLink` — رفع خطای ESLint |
 | ۱۴۰۵/۰۴/۱۶ | `src/pages/CourseDetail.jsx` | صفحه جزئیات دوره با بنر، اطلاعات مدرس، سرفصل‌ها و بخش ثبت‌نام |
@@ -266,6 +270,65 @@ const About = () => {
 - importهای استفاده‌نشده باعث خطای ESLint می‌شوند.
 - تصاویر در پوشه `public/images/` قرار دارند.
 - React Compiler در این پروژه فعال است و ممکن است زمان dev/build را کمی افزایش دهد.
+
+---
+
+## راهنمای Git و GitHub
+
+### اطلاعات مخزن
+
+| مورد | مقدار |
+|------|-------|
+| آدرس remote | `https://github.com/Rezamoham11/my-app.git` |
+| شاخه اصلی | `main` |
+| پروفایل | [github.com/Rezamoham11](https://github.com/Rezamoham11) |
+
+### ذخیره و ارسال تغییرات (هر بار که کد عوض شد)
+
+```bash
+# ۱. ببینید چه فایل‌هایی تغییر کرده
+git status
+
+# ۲. فایل‌های تغییر یافته را آماده commit کنید
+git add .
+
+# ۳. یک commit با توضیح کوتاه بسازید
+git commit -m "توضیح تغییرات شما"
+
+# ۴. تغییرات را به GitHub بفرستید
+git push
+```
+
+### مثال commitهای معمول
+
+```bash
+git commit -m "fix: رفع باگ صفحه Instructor"
+git commit -m "feat: افزودن کامپوننت Banner به CourseDetail"
+git commit -m "docs: به‌روزرسانی README"
+```
+
+### دریافت آخرین تغییرات از GitHub (اگر روی چند دستگاه کار می‌کنید)
+
+```bash
+git pull
+```
+
+### کلون پروژه روی کامپیوتر دیگر
+
+```bash
+git clone https://github.com/Rezamoham11/my-app.git
+cd my-app
+npm install
+npm run dev
+```
+
+### فایل‌هایی که آپلود نمی‌شوند
+
+طبق `.gitignore` این پوشه‌ها به GitHub نمی‌روند:
+
+- `node_modules/` — وابستگی‌ها (با `npm install` دوباره نصب می‌شوند)
+- `dist/` — خروجی build
+- فایل‌های `.local` و لاگ‌ها
 
 ---
 
