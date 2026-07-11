@@ -11,6 +11,13 @@
 
 | تاریخ | فایل | تغییر |
 |-------|------|-------|
+| ۱۴۰۵/۰۴/۱۹ | `README.md` | به‌روزرسانی مستندات پس از refactor صفحه جزئیات دوره |
+| ۱۴۰۵/۰۴/۱۹ | `src/pages/CourseDetail.jsx` | تجزیه صفحه به کامپوننت‌های ماژولار در `commons/courses/`؛ رفع صفحه سفید با اصلاح importها (`Season`، `CourseInstructor`) |
+| ۱۴۰۵/۰۴/۱۹ | `src/components/commons/courses/` | ایجاد/تکمیل ۶ کامپوننت: `Banner`، `Title`، `Information`، `CourseInstructor`، `Season`، `Price` |
+| ۱۴۰۵/۰۴/۱۹ | `CourseInstructor.jsx` | تغییر نام از `instructor.jsx` / `Instructor.jsx` (رفع تداخل casing در ویندوز و TypeScript) |
+| ۱۴۰۵/۰۴/۱۹ | `Season.jsx` | تغییر نام از `Sisson.jsx` (اصلاح غلط املایی) |
+| ۱۴۰۵/۰۴/۱۹ | `src/components/ui/CourseCard.jsx` | لینک به `/course/:courseId` با `react-router-dom` |
+| ۱۴۰۵/۰۴/۱۹ | `src/data/courses.js` | تکمیل فیلدهای `description`، `bio`، `outline` و `teacher` برای دوره‌ها |
 | ۱۴۰۵/۰۴/۱۷ | `README.md` | افزودن لینک GitHub و راهنمای Git |
 | ۱۴۰۵/۰۴/۱۷ | پروژه | اتصال به GitHub و push اولیه روی شاخه `main` |
 | ۱۴۰۵/۰۴/۱۶ | `src/pages/About.jsx` | حذف importهای استفاده‌نشده، جایگزینی `<main>` با `<section>` (جلوگیری از تگ تو در تو)، `flex-grow` → `grow` |
@@ -84,7 +91,7 @@ src/
 ├── components/
 │   ├── home/               # Hero, Categories, Course, Article
 │   ├── ui/                 # Navbar, Button, CourseCard, ...
-│   └── commons/courses/    # Banner, Information, Price, ...
+│   └── commons/courses/    # Banner, Title, Information, CourseInstructor, Season, Price
 ├── data/                   # داده‌های استاتیک
 │   ├── courses.js
 │   ├── articles.js
@@ -201,11 +208,14 @@ const courses = [
     id: 1,
     title: "آموزش جامع React از مقدماتی تا پیشرفته",
     price: 350000,
+    description: "در این دوره، یاد می‌گیرید چگونه با React اپلیکیشن‌های مدرن...",
+    image: "/images/course/Js.webp",
     duration: "۲۰ ساعت",
     level: "متوسط تا پیشرفته",
     teacher: {
       name: "محمد محمدی",
       avatar: "/images/teachers/1.png",
+      bio: "برنامه‌نویس فرانت‌اند و مدرس React با بیش از ۶ سال تجربه",
     },
     outline: [
       "آشنایی با JSX و کامپوننت‌ها",
@@ -239,15 +249,53 @@ const About = () => {
 
 ---
 
-## کامپوننت‌های در حال توسعه
+## صفحه جزئیات دوره (`CourseDetail`)
 
-کامپوننت‌های زیر در `src/components/commons/courses/` ایجاد شده‌اند و آماده تکمیل هستند:
+صفحه `/course/:courseId` از کامپوننت‌های ماژولار زیر تشکیل شده است. فعلاً هر کامپوننت دادهٔ **استاتیک** دارد و در مراحل بعدی به‌تدریج به `props` و دادهٔ `courses.js` متصل می‌شوند:
 
-- `Banner.jsx` — بنر دوره
-- `Information.jsx` — اطلاعات دوره
-- `instructor.jsx` — باکس مدرس
-- `Price.jsx` — قیمت
-- `Sisson.jsx` — سرفصل‌ها
+| کامپوننت | مسیر | وظیفه |
+|----------|------|-------|
+| `Banner` | `commons/courses/Banner.jsx` | تصویر بنر دوره |
+| `Title` | `commons/courses/Title.jsx` | عنوان و توضیحات دوره |
+| `Information` | `commons/courses/Information.jsx` | مدت، سطح و نام مدرس |
+| `CourseInstructor` | `commons/courses/CourseInstructor.jsx` | باکس معرفی مدرس |
+| `Season` | `commons/courses/Season.jsx` | لیست سرفصل‌ها |
+| `Price` | `commons/courses/Price.jsx` | قیمت و دکمه ثبت‌نام |
+
+```jsx
+// src/pages/CourseDetail.jsx
+import Banner from "../components/commons/courses/Banner";
+import Title from "../components/commons/courses/Title";
+import Information from "../components/commons/courses/Information";
+import CourseInstructor from "../components/commons/courses/CourseInstructor";
+import Season from "../components/commons/courses/Season";
+import Price from "../components/commons/courses/Price";
+
+const CourseDetail = () => (
+  <div className="bg-gray-50 min-h-screen">
+    <main className="max-w-6xl mx-auto py-12 px-6">
+      <div className="bg-white rounded-3xl overflow-hidden shadow-md">
+        <Banner />
+        <div className="p-8">
+          <Title />
+          <Information />
+          <CourseInstructor />
+          <Season />
+          <Price />
+        </div>
+      </div>
+    </main>
+  </div>
+);
+```
+
+> **نکته:** نام فایل‌ها باید دقیقاً با import هماهنگ باشد (`Season` نه `Sisson`، `CourseInstructor` نه `instructor`). import اشتباه باعث **صفحه سفید** در Vite می‌شود.
+
+### کارهای بعدی (در حال توسعه)
+
+- اتصال `CourseDetail` به `useParams` و `courses.js`
+- تبدیل کامپوننت‌های `commons/courses/` به دریافت `props`
+- استفاده از `CourseCard` در صفحه `Courses.jsx` (مشابه صفحه اصلی)
 
 ---
 
@@ -270,6 +318,9 @@ const About = () => {
 - importهای استفاده‌نشده باعث خطای ESLint می‌شوند.
 - تصاویر در پوشه `public/images/` قرار دارند.
 - React Compiler در این پروژه فعال است و ممکن است زمان dev/build را کمی افزایش دهد.
+- در ویندوز، حروف بزرگ/کوچک نام فایل مهم است (مثلاً `CourseInstructor.jsx` ≠ `instructor.jsx`).
+- کامپوننت‌های React باید با **PascalCase** import شوند (`import Season from "..."` نه `import season`).
+- `CourseCard` از `Link` به مسیر `/course/${course.id}` استفاده می‌کند.
 
 ---
 

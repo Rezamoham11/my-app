@@ -4,7 +4,7 @@ const articles = [
   {
     id: 1,
     title: "۵ روش حرفه‌ای برای بهبود عملکرد برنامه‌نویسی شما",
-    cover: "/images/blog/git.jpg",
+    cover: "/images/blog/js.png",
     author: {
       name: "علی رضایی",
       avatar: "/images/teachers/men.jpg",
@@ -34,7 +34,7 @@ const articles = [
       {
         id: 3,
         title: "راهنمای کامل استفاده از Git در تیم‌های حرفه‌ای",
-        cover: "/images/blog/js.png",
+        cover: "/images/blog/git.jpg",
         slug: "git-guide",
       },
     ],
@@ -67,13 +67,13 @@ const articles = [
       {
         id: 1,
         title: "۵ روش حرفه‌ای برای بهبود عملکرد برنامه‌نویسی شما",
-        cover: "/images/blog/git.jpg",
+        cover: "/images/blog/js.png",
         slug: "programming-performance",
       },
       {
         id: 3,
         title: "راهنمای کامل استفاده از Git در تیم‌های حرفه‌ای",
-        cover: "/images/blog/js.png",
+        cover: "/images/blog/git.jpg",
         slug: "git-guide",
       },
     ],
@@ -81,7 +81,7 @@ const articles = [
   {
     id: 3,
     title: "راهنمای کامل استفاده از Git در تیم‌های حرفه‌ای",
-    cover: "/images/blog/js.png",
+    cover: "/images/blog/git.jpg",
     author: {
       name: "حسن موسوی",
       avatar: "/images/teachers/men2.jpg",
@@ -105,7 +105,7 @@ Git یکی از مهم‌ترین ابزارهای کنترل نسخه است ک
       {
         id: 1,
         title: "۵ روش حرفه‌ای برای بهبود عملکرد برنامه‌نویسی شما",
-        cover: "/images/blog/git.jpg",
+        cover: "/images/blog/js.png",
         slug: "programming-performance",
       },
       {
