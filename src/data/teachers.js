@@ -1,37 +1,36 @@
-const teachers = [
+ const teachers = [
   {
     id: 1,
-    name: "فرهاد کاظم زاده ",
-    bio: "برنامه‌نویس و مدرس حرفه‌ای React با بیش از 7 سال سابقه.",
-    image: "/images/teachers/2.webp",
-    skills: ["git", "react", "js", "php", "python", "laravel"],
-    social: {
-      instagram: "https://instagram.com/farhad",
-      linkedin: "https://linkedin.com/in/farhad",
-    },
+    name: "زهرا رضایی",
+    specialty: "توسعه فرانت‌اند - React",
+    bio:"بیش از 5 سال سابقه در حوزه فرانت",
+    image: "/images/teachers/1.png",
+    instagram: "https://instagram.com/mohammadi",
+    linkedin: "https://linkedin.com/in/mohammadi",
+    twitter: "#",
+    skills: ["HTML", "CSS", "JavaScript", "React", "UI/UX", "Tailwind", "Git"],
   },
   {
     id: 2,
-    name: "سارا احمدی",
-    bio: "متخصص امنیت وب و مدرس دوره‌های OWASP و تست نفوذ.",
-    image: "/images/teachers/1.png",
-    skills: ["git", "react", "js", "php", "python", "laravel"],
-    social: {
-      instagram: "https://instagram.com/saraahmadi",
-      linkedin: "https://linkedin.com/in/saraahmadi",
-    },
+    name: "محمد محمدی",
+    specialty: "پایتون و علم داده",
+    bio:"بیش از 7 سال سابقه در حوزه بک اند پایتون و علوم داده",
+    image: "/images/teachers/2.webp",
+    instagram: "#",
+    linkedin: "https://linkedin.com/in/zahra",
+    twitter: "https://twitter.com/zahra",
+    skills: ["Python", "Django", "FastAPI", "SQLite", "PostgreSQL", "Data Analysis", "Machine Learning"],
   },
   {
     id: 3,
-    name: "محمد کریمی",
-    bio: "توسعه‌دهنده بک‌اند و مدرس Node.js و Express.",
+    name: "علی حسینی",
+    specialty: "امنیت وب و تست نفوذ",
+    bio:"کارشناس و 10 سال سابقه کاری در امنیت وب و تست  نفوذ",
     image: "/images/teachers/3.png",
-    skills: ["git", "react", "js", "php", "python", "laravel"],
-    social: {
-      instagram: "https://instagram.com/mohammadkarimi",
-      linkedin: "https://linkedin.com/in/mohammadkarimi",
-    },
+    instagram: "#",
+    linkedin: "#",
+    twitter: "#",
+    skills: ["Kali Linux", "Network Security", "Web Security", "Penetration Testing", "OWASP", "Burp Suite", "Linux"],
   },
-];
-
-export default teachers;
+ 
+];export default teachers;

@@ -1,7 +1,7 @@
 /** @format */
 
 import { Link } from "react-router-dom";
-
+import { FaLongArrowAltLeft } from "react-icons/fa";
 export default function ArticleCard({ article }) {
   return (
     <Link to={`/article/${article.id}`}>
@@ -17,19 +17,7 @@ export default function ArticleCard({ article }) {
         </p>
         <div className="mt-3 text-blue-600 text-sm flex items-center gap-1">
           <span>مطالعه مقاله</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="1.5"
-            stroke="currentColor"
-            className="size-6">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M6.75 15.75 3 12m0 0 3.75-3.75M3 12h18"
-            />
-          </svg>
+          <FaLongArrowAltLeft />
         </div>
       </div>
     </Link>

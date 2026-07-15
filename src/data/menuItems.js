@@ -1,3 +1,5 @@
+import { FaBell, FaBook, FaCog, FaCreditCard, FaSignOutAlt, FaUser } from "react-icons/fa";
+
 const menuItems = [
   { title: "دوره‌های من", icon: <FaBook />, active: true },
   { title: "پروفایل", icon: <FaUser /> },

@@ -1,80 +1,116 @@
-# DevLearn — پلتفرم آموزش برنامه‌نویسی
+﻿# DevLearn - پلتفرم آموزش برنامه‌نویسی
 
-یک **Single Page Application (SPA)** فارسی برای نمایش دوره‌ها، مقالات، مدرسین و پنل کاربری.  
-ساخته‌شده با **React 19**، **Vite 8**، **React Router 7** و **Tailwind CSS 4**.
+DevLearn یک پروژه‌ی **Single Page Application (SPA)** فارسی برای نمایش دوره‌ها، مقاله‌ها، مدرسین، جزئیات دوره، جزئیات مدرس و بخش‌های پایه‌ی حساب کاربری است. این پروژه با React و Vite ساخته شده و داده‌ها فعلاً به صورت استاتیک داخل پوشه‌ی `src/data` نگهداری می‌شوند.
 
-**مخزن GitHub:** [github.com/Rezamoham11/my-app](https://github.com/Rezamoham11/my-app)
+مخزن GitHub: [github.com/Rezamoham11/my-app](https://github.com/Rezamoham11/my-app)
 
 ---
 
-## آخرین تغییرات
+## آخرین گزارش‌ها
 
-| تاریخ | فایل | تغییر |
-|-------|------|-------|
-| ۱۴۰۵/۰۴/۱۹ | `README.md` | به‌روزرسانی مستندات پس از refactor صفحه جزئیات دوره |
-| ۱۴۰۵/۰۴/۱۹ | `src/pages/CourseDetail.jsx` | تجزیه صفحه به کامپوننت‌های ماژولار در `commons/courses/`؛ رفع صفحه سفید با اصلاح importها (`Season`، `CourseInstructor`) |
-| ۱۴۰۵/۰۴/۱۹ | `src/components/commons/courses/` | ایجاد/تکمیل ۶ کامپوننت: `Banner`، `Title`، `Information`، `CourseInstructor`، `Season`، `Price` |
-| ۱۴۰۵/۰۴/۱۹ | `CourseInstructor.jsx` | تغییر نام از `instructor.jsx` / `Instructor.jsx` (رفع تداخل casing در ویندوز و TypeScript) |
-| ۱۴۰۵/۰۴/۱۹ | `Season.jsx` | تغییر نام از `Sisson.jsx` (اصلاح غلط املایی) |
-| ۱۴۰۵/۰۴/۱۹ | `src/components/ui/CourseCard.jsx` | لینک به `/course/:courseId` با `react-router-dom` |
-| ۱۴۰۵/۰۴/۱۹ | `src/data/courses.js` | تکمیل فیلدهای `description`، `bio`، `outline` و `teacher` برای دوره‌ها |
-| ۱۴۰۵/۰۴/۱۷ | `README.md` | افزودن لینک GitHub و راهنمای Git |
-| ۱۴۰۵/۰۴/۱۷ | پروژه | اتصال به GitHub و push اولیه روی شاخه `main` |
-| ۱۴۰۵/۰۴/۱۶ | `src/pages/About.jsx` | حذف importهای استفاده‌نشده، جایگزینی `<main>` با `<section>` (جلوگیری از تگ تو در تو)، `flex-grow` → `grow` |
-| ۱۴۰۵/۰۴/۱۶ | `src/pages/Instructor.jsx` | حذف importهای استفاده‌نشده `React` و `NavLink` — رفع خطای ESLint |
-| ۱۴۰۵/۰۴/۱۶ | `src/pages/CourseDetail.jsx` | صفحه جزئیات دوره با بنر، اطلاعات مدرس، سرفصل‌ها و بخش ثبت‌نام |
+| تاریخ | بخش | گزارش |
+| --- | --- | --- |
+| ۱۴۰۵/۰۴/۲۳ | `src/data/teachers.js` | مهارت‌های مدرسین کامل شد؛ آیتم‌های خالی و فاصله‌های اضافه در آرایه‌ی `skills` حذف شدند. |
+| ۱۴۰۵/۰۴/۲۳ | `src/pages/InstructorDetail.jsx` | صفحه‌ی جزئیات مدرس با `useParams` به مسیر `/instructor/:instructorId` وصل شد و خطای صفحه سفید رفع شد. |
+| ۱۴۰۵/۰۴/۲۳ | `src/components/commons/instructor/Profile.jsx` | خطای تایپی `teache.name` به `teacher.name` اصلاح شد. |
+| ۱۴۰۵/۰۴/۲۳ | `src/components/commons/instructor/Courses.jsx` | نمایش دوره‌های هر مدرس از حالت تک‌دوره‌ای به لیست دوره‌ها تغییر کرد و حالت بدون دوره هم مدیریت شد. |
+| ۱۴۰۵/۰۴/۲۳ | `src/components/ui/InstructorCard.jsx` | لینک کارت مدرس از `/instructor/${teacher.id}` ساخته می‌شود تا کاربر وارد صفحه‌ی جزئیات همان مدرس شود. |
+| ۱۴۰۵/۰۴/۲۳ | `src/components/commons/instructor/MainTemp.jsx` | کارت‌های مدرسین داخل grid قرار گرفتند و با `justify-items-center` وسط‌چین شدند. |
+| ۱۴۰۵/۰۴/۲۳ | Build | بعد از تغییرات، دستور `npm run build` با موفقیت اجرا شد. |
+| ۱۴۰۵/۰۴/۲۴ | `src/context/CartContext.jsx` | مدیریت سبد خرید با Context API پیاده‌سازی شد و state سبد خرید در سطح اپ مشترک گردید. |
+| ۱۴۰۵/۰۴/۲۴ | `src/components/ui/Basket.jsx` | تعداد آیتم‌های سبد خرید در آیکون سبد نمایش داده می‌شود. |
+| ۱۴۰۵/۰۴/۲۴ | `src/pages/Cart.jsx` و `src/components/cart/*` | صفحه سبد خرید با نمایش آیتم‌ها، قیمت هر مورد و خلاصه سفارش آماده شد. |
+
+---
+
+## مدیریت سبد خرید با Context API
+
+در این نسخه، سبد خرید با استفاده از Context API مدیریت می‌شود تا داده‌ها در کل برنامه به‌صورت مشترک و بدون نیاز به prop‌زدن دسترسی‌پذیر باشند.
+
+### کارهای انجام‌شده
+
+- `CartProvider` در `src/context/CartContext.jsx` ایجاد شد تا وضعیت سبد خرید در سطح اپ پیگیری شود.
+- تابع `addToCard(course)` برای افزودن دوره به سبد خرید اضافه شد.
+- در `src/components/ui/Basket.jsx` تعداد آیتم‌های موجود در سبد خرید در آیکون سبد نمایش داده می‌شود.
+- در `src/pages/Cart.jsx` و کامپوننت‌های مربوط به `src/components/cart/` آیتم‌های انتخاب‌شده در صفحه سبد خرید نمایش داده می‌شوند.
+- خلاصه سفارش شامل تعداد آیتم‌ها و مبلغ قابل پرداخت در صفحه سبد خرید قابل مشاهده است.
+
+### جریان کار
+
+1. کاربر روی دکمه ثبت‌نام دوره کلیک می‌کند.
+2. داده‌ی دوره به `CartContext` ارسال می‌شود.
+3. `cartItems` در Provider به‌روز می‌شود.
+4. کامپوننت‌های Basket و Cart از همان state استفاده می‌کنند و اطلاعات را نمایش می‌دهند.
 
 ---
 
 ## تکنولوژی‌ها
 
-| ابزار | نسخه | کاربرد |
-|-------|------|--------|
-| React | 19.2 | رابط کاربری |
-| Vite | 8.0 | بیلد و dev server |
-| React Router DOM | 7.18 | مسیریابی SPA |
-| Tailwind CSS | 4.3 | استایل‌دهی |
-| React Icons | 5.6 | آیکون‌ها |
-| React Compiler | فعال | بهینه‌سازی رندر |
+| ابزار | کاربرد |
+| --- | --- |
+| React 19 | ساخت رابط کاربری کامپوننت‌محور |
+| Vite 8 | اجرای dev server و build سریع |
+| React Router DOM 7 | مسیریابی SPA و مسیرهای داینامیک |
+| Tailwind CSS 4 | استایل‌دهی سریع با utility classها |
+| React Icons | نمایش آیکن‌ها مثل شبکه‌های اجتماعی |
+| ESLint | بررسی خطاها و importهای اضافه |
 
 ---
 
 ## نصب و اجرا
 
 ```bash
-# نصب وابستگی‌ها
 npm install
-
-# اجرای محیط توسعه
 npm run dev
-
-# بیلد پروداکشن
-npm run build
-
-# پیش‌نمایش بیلد
-npm run preview
-
-# بررسی ESLint
-npm run lint
 ```
 
-پس از `npm run dev`، اپلیکیشن معمولاً روی `http://localhost:5173` در دسترس است.
+بعد از اجرای dev server، پروژه معمولاً روی این آدرس باز می‌شود:
+
+```txt
+http://localhost:5173
+```
+
+اگر پورت `5173` اشغال باشد، Vite خودش پورت بعدی مثل `5174` را انتخاب می‌کند.
+
+---
+
+## اسکریپت‌ها
+
+```bash
+npm run dev      # اجرای پروژه در حالت توسعه
+npm run build    # ساخت نسخه production
+npm run preview  # پیش‌نمایش خروجی build
+npm run lint     # بررسی کد با ESLint
+```
+
+---
+
+## قابلیت‌های فعلی
+
+- صفحه اصلی شامل Hero، دسته‌بندی‌ها، دوره‌های محبوب و مقاله‌ها
+- لیست دوره‌ها و صفحه جزئیات دوره
+- لیست مدرسین و صفحه جزئیات مدرس
+- نمایش مهارت‌های مدرسین
+- نمایش دوره‌های مرتبط با هر مدرس بر اساس `teacherId`
+- صفحه مقاله‌ها و جزئیات مقاله
+- صفحات ورود، ثبت‌نام، سبد خرید و داشبورد کاربر
+- مدیریت مسیرهای اشتباه با صفحه `NotFound`
 
 ---
 
 ## ساختار پروژه
 
-```
+```txt
 src/
-├── App.jsx                 # نقطه ورود روتینگ
-├── main.jsx                # رندر React + BrowserRouter
+├── App.jsx
+├── main.jsx
 ├── routes/
-│   └── Router.jsx          # تعریف مسیرها
+│   └── Router.jsx
 ├── Layouts/
-│   ├── MainLayout.jsx      # هدر + Outlet + فوتر
+│   ├── MainLayout.jsx
 │   ├── header/Headers.jsx
 │   └── footer/Footers.jsx
-├── pages/                  # صفحات اصلی
+├── pages/
 │   ├── Home.jsx
 │   ├── About.jsx
 │   ├── Courses.jsx
@@ -89,282 +125,177 @@ src/
 │   ├── UserDashboard.jsx
 │   └── NotFound.jsx
 ├── components/
-│   ├── home/               # Hero, Categories, Course, Article
-│   ├── ui/                 # Navbar, Button, CourseCard, ...
-│   └── commons/courses/    # Banner, Title, Information, CourseInstructor, Season, Price
-├── data/                   # داده‌های استاتیک
-│   ├── courses.js
+│   ├── home/
+│   ├── ui/
+│   └── commons/
+│       ├── about/
+│       ├── articles/
+│       ├── courses/
+│       └── instructor/
+├── data/
 │   ├── articles.js
-│   ├── teachers.js
 │   ├── categories.js
-│   └── menuItems.js
+│   ├── courses.js
+│   ├── menuItems.js
+│   ├── teachers.js
+│   └── users.js
 └── styles/
-    └── index.css
+    ├── index.css
+    ├── preflight.css
+    ├── base/
+    ├── components/
+    ├── fonts/
+    ├── theme/
+    └── utilities/
 ```
 
 ---
 
-## مسیریابی
+## مسیرها
 
-همه صفحات (به‌جز `NotFound`) داخل `MainLayout` قرار دارند:
-
-```jsx
-// src/routes/Router.jsx
-<Route path="/" element={<MainLayout />}>
-  <Route index element={<Home />} />
-  <Route path="about" element={<About />} />
-  <Route path="courses" element={<Courses />} />
-  <Route path="course/:courseId" element={<CourseDetail />} />
-  <Route path="instructor" element={<Instructor />} />
-  <Route path="instructor/:instructorId" element={<InstructorDetail />} />
-  <Route path="article" element={<Article />} />
-  <Route path="article/:articleId" element={<ArticleDetail />} />
-  <Route path="cart" element={<Cart />} />
-  <Route path="login" element={<LoginPage />} />
-  <Route path="register" element={<RegisterPage />} />
-  <Route path="user-dashboard" element={<UserDashboard />} />
-</Route>
-<Route path="*" element={<NotFound />} />
-```
+مسیرها در `src/routes/Router.jsx` تعریف شده‌اند:
 
 | مسیر | صفحه | توضیح |
-|------|------|-------|
-| `/` | Home | صفحه اصلی |
-| `/about` | About | درباره DevLearn |
-| `/courses` | Courses | لیست دوره‌ها |
-| `/course/:courseId` | CourseDetail | جزئیات دوره |
-| `/instructor` | Instructor | لیست مدرسین |
-| `/instructor/:instructorId` | InstructorDetail | پروفایل مدرس |
-| `/article` | Article | مقالات |
-| `/article/:articleId` | ArticleDetail | جزئیات مقاله |
-| `/cart` | Cart | سبد خرید |
-| `/login` | LoginPage | ورود |
-| `/register` | RegisterPage | ثبت‌نام |
-| `/user-dashboard` | UserDashboard | پنل کاربر |
+| --- | --- | --- |
+| `/` | `Home` | صفحه اصلی |
+| `/about` | `About` | درباره ما |
+| `/courses` | `Courses` | لیست دوره‌ها |
+| `/course/:courseId` | `CourseDetail` | جزئیات دوره |
+| `/instructor` | `Instructor` | لیست مدرسین |
+| `/instructor/:instructorId` | `InstructorDetail` | جزئیات مدرس |
+| `/article` | `Article` | لیست مقاله‌ها |
+| `/article/:articleId` | `ArticleDetail` | جزئیات مقاله |
+| `/cart` | `Cart` | سبد خرید |
+| `/login` | `LoginPage` | ورود |
+| `/register` | `RegisterPage` | ثبت‌نام |
+| `/user-dashboard` | `UserDashboard` | داشبورد کاربر |
+| `*` | `NotFound` | مسیرهای نامعتبر |
 
 ---
 
-## لایه‌بندی (Layout)
+## نکته مهم درباره `useParams`
 
-`MainLayout` هدر و فوتر مشترک را برای همه صفحات فراهم می‌کند:
+در مسیرهای داینامیک، نام پارامتر باید با چیزی که در route نوشته شده یکی باشد.
+
+مثلاً route صفحه مدرس این است:
 
 ```jsx
-// src/Layouts/MainLayout.jsx
-export default function MainLayout() {
-  return (
-    <>
-      <Headers />
-      <main>
-        <Outlet />
-      </main>
-      <Footers />
-    </>
-  );
-}
+<Route path="instructor/:instructorId" element={<InstructorDetail />} />
 ```
 
-> **نکته:** صفحاتی مثل `About` از `<section>` به‌جای `<main>` داخلی استفاده می‌کنند تا از تگ `<main>` تو در تو جلوگیری شود.
-
----
-
-## نمونه کد — صفحه مدرسین
-
-لیست مدرسین با `map` و آیکون‌های شبکه‌های اجتماعی:
+پس داخل `InstructorDetail.jsx` باید این‌طور مقدار را بگیریم:
 
 ```jsx
-// src/pages/Instructor.jsx
-const teachers = [
-  {
-    id: 1,
-    name: "محمد محمدی",
-    specialty: "توسعه فرانت‌اند - React",
-    image: "/images/teachers/1.png",
-    instagram: "https://instagram.com/mohammadi",
-    linkedin: "https://linkedin.com/in/mohammadi",
-    twitter: "#",
-  },
-  // ...
-];
-
-{teachers.map((teacher) => (
-  <div key={teacher.id} className="bg-white rounded-xl shadow-md p-5">
-    <img src={teacher.image} alt={teacher.name} />
-    <h3>{teacher.name}</h3>
-    <p>{teacher.specialty}</p>
-  </div>
-))}
+const { instructorId } = useParams();
 ```
 
----
-
-## نمونه کد — داده دوره‌ها
-
-داده‌ها در `src/data/courses.js` به‌صورت آرایه استاتیک نگهداری می‌شوند:
-
-```js
-// src/data/courses.js
-const courses = [
-  {
-    id: 1,
-    title: "آموزش جامع React از مقدماتی تا پیشرفته",
-    price: 350000,
-    description: "در این دوره، یاد می‌گیرید چگونه با React اپلیکیشن‌های مدرن...",
-    image: "/images/course/Js.webp",
-    duration: "۲۰ ساعت",
-    level: "متوسط تا پیشرفته",
-    teacher: {
-      name: "محمد محمدی",
-      avatar: "/images/teachers/1.png",
-      bio: "برنامه‌نویس فرانت‌اند و مدرس React با بیش از ۶ سال تجربه",
-    },
-    outline: [
-      "آشنایی با JSX و کامپوننت‌ها",
-      "مدیریت state و props",
-      // ...
-    ],
-  },
-];
-```
-
----
-
-## نمونه کد — صفحه درباره ما
+بعد با همان مقدار، مدرس مورد نظر از `teachers.js` پیدا می‌شود:
 
 ```jsx
-// src/pages/About.jsx
-const About = () => {
-  return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
-      <section className="grow max-w-4xl mx-auto px-6 py-16 text-gray-800">
-        <h2 className="text-4xl font-bold mb-6 text-center">درباره ما</h2>
-        <p className="mb-6 text-lg leading-relaxed">
-          ما در <span className="font-semibold text-blue-600">DevLearn</span>{" "}
-          معتقدیم که یادگیری برنامه‌نویسی باید ساده، هدفمند و موثر باشد.
-        </p>
-      </section>
-    </div>
-  );
-};
+const teacher = teachers.find((item) => item.id === Number(instructorId));
 ```
 
----
-
-## صفحه جزئیات دوره (`CourseDetail`)
-
-صفحه `/course/:courseId` از کامپوننت‌های ماژولار زیر تشکیل شده است. فعلاً هر کامپوننت دادهٔ **استاتیک** دارد و در مراحل بعدی به‌تدریج به `props` و دادهٔ `courses.js` متصل می‌شوند:
-
-| کامپوننت | مسیر | وظیفه |
-|----------|------|-------|
-| `Banner` | `commons/courses/Banner.jsx` | تصویر بنر دوره |
-| `Title` | `commons/courses/Title.jsx` | عنوان و توضیحات دوره |
-| `Information` | `commons/courses/Information.jsx` | مدت، سطح و نام مدرس |
-| `CourseInstructor` | `commons/courses/CourseInstructor.jsx` | باکس معرفی مدرس |
-| `Season` | `commons/courses/Season.jsx` | لیست سرفصل‌ها |
-| `Price` | `commons/courses/Price.jsx` | قیمت و دکمه ثبت‌نام |
+و دوره‌های همان مدرس از `courses.js` فیلتر می‌شوند:
 
 ```jsx
-// src/pages/CourseDetail.jsx
-import Banner from "../components/commons/courses/Banner";
-import Title from "../components/commons/courses/Title";
-import Information from "../components/commons/courses/Information";
-import CourseInstructor from "../components/commons/courses/CourseInstructor";
-import Season from "../components/commons/courses/Season";
-import Price from "../components/commons/courses/Price";
-
-const CourseDetail = () => (
-  <div className="bg-gray-50 min-h-screen">
-    <main className="max-w-6xl mx-auto py-12 px-6">
-      <div className="bg-white rounded-3xl overflow-hidden shadow-md">
-        <Banner />
-        <div className="p-8">
-          <Title />
-          <Information />
-          <CourseInstructor />
-          <Season />
-          <Price />
-        </div>
-      </div>
-    </main>
-  </div>
+const teacherCourses = courses.filter(
+  (item) => item.teacherId === Number(instructorId)
 );
 ```
 
-> **نکته:** نام فایل‌ها باید دقیقاً با import هماهنگ باشد (`Season` نه `Sisson`، `CourseInstructor` نه `instructor`). import اشتباه باعث **صفحه سفید** در Vite می‌شود.
-
-### کارهای بعدی (در حال توسعه)
-
-- اتصال `CourseDetail` به `useParams` و `courses.js`
-- تبدیل کامپوننت‌های `commons/courses/` به دریافت `props`
-- استفاده از `CourseCard` در صفحه `Courses.jsx` (مشابه صفحه اصلی)
+اگر به جای `instructorId` از `id` استفاده شود، مقدار `undefined` می‌شود و صفحه ممکن است سفید شود یا مدرس پیدا نشود.
 
 ---
 
-## اسکریپت‌ها
+## داده‌های مدرسین
 
-```json
+داده‌های مدرسین در `src/data/teachers.js` نگهداری می‌شوند. هر مدرس این فیلدها را دارد:
+
+```js
 {
-  "dev": "vite",
-  "build": "vite build",
-  "lint": "eslint .",
-  "preview": "vite preview"
+  id: 1,
+  name: "زهرا رضایی",
+  specialty: "توسعه فرانت‌اند - React",
+  bio: "بیش از 5 سال سابقه در حوزه فرانت",
+  image: "/images/teachers/1.png",
+  instagram: "https://instagram.com/mohammadi",
+  linkedin: "https://linkedin.com/in/mohammadi",
+  twitter: "#",
+  skills: ["HTML", "CSS", "JavaScript", "React", "UI/UX", "Tailwind", "Git"],
 }
 ```
 
----
-
-## نکات توسعه
-
-- از import کردن `React` در فایل‌های JSX اجتناب کنید (React 19 + JSX Transform).
-- importهای استفاده‌نشده باعث خطای ESLint می‌شوند.
-- تصاویر در پوشه `public/images/` قرار دارند.
-- React Compiler در این پروژه فعال است و ممکن است زمان dev/build را کمی افزایش دهد.
-- در ویندوز، حروف بزرگ/کوچک نام فایل مهم است (مثلاً `CourseInstructor.jsx` ≠ `instructor.jsx`).
-- کامپوننت‌های React باید با **PascalCase** import شوند (`import Season from "..."` نه `import season`).
-- `CourseCard` از `Link` به مسیر `/course/${course.id}` استفاده می‌کند.
+مهارت‌ها در صفحه جزئیات مدرس توسط کامپوننت `Skills.jsx` نمایش داده می‌شوند.
 
 ---
 
-## راهنمای Git و GitHub
+## جریان صفحه مدرسین
 
-### اطلاعات مخزن
+1. در صفحه `/instructor`، داده‌ها از `teachers.js` خوانده می‌شوند.
+2. `MainTemp.jsx` با `map` برای هر مدرس یک `InstructorCard` می‌سازد.
+3. هر کارت به مسیر `/instructor/${teacher.id}` لینک می‌شود.
+4. در `InstructorDetail.jsx`، مقدار `instructorId` از URL گرفته می‌شود.
+5. مدرس از `teachers.js` پیدا می‌شود.
+6. دوره‌های مدرس با `teacherId` از `courses.js` فیلتر می‌شوند.
+7. اطلاعات در سه کامپوننت نمایش داده می‌شود: `Profile`، `Skills` و `Courses`.
 
-| مورد | مقدار |
-|------|-------|
-| آدرس remote | `https://github.com/Rezamoham11/my-app.git` |
-| شاخه اصلی | `main` |
-| پروفایل | [github.com/Rezamoham11](https://github.com/Rezamoham11) |
+---
 
-### ذخیره و ارسال تغییرات (هر بار که کد عوض شد)
+## کامپوننت‌های مهم مدرسین
+
+| کامپوننت | مسیر | وظیفه |
+| --- | --- | --- |
+| `InstructorCard` | `src/components/ui/InstructorCard.jsx` | کارت مدرس در صفحه لیست مدرسین |
+| `MainTemp` | `src/components/commons/instructor/MainTemp.jsx` | چیدمان grid مدرسین |
+| `Profile` | `src/components/commons/instructor/Profile.jsx` | نمایش تصویر، نام، bio و لینک‌های اجتماعی مدرس |
+| `Skills` | `src/components/commons/instructor/Skills.jsx` | نمایش مهارت‌های مدرس |
+| `Courses` | `src/components/commons/instructor/Courses.jsx` | نمایش دوره‌های تدریسی مدرس |
+
+---
+
+## نکته‌های خطایابی صفحه سفید
+
+اگر صفحه سفید شد، معمولاً یکی از این‌ها عامل است:
+
+- اسم import با اسم فایل یکی نیست.
+- متغیری در JSX استفاده شده ولی تعریف نشده است.
+- نام پارامتر `useParams` با route یکی نیست.
+- کامپوننتی `return` ندارد.
+- داده‌ای مثل `teacher` یا `course` پیدا نشده ولی مستقیم از آن استفاده شده است.
+- typo در JSX وجود دارد، مثل `teache.name` به جای `teacher.name`.
+
+برای بررسی سریع:
 
 ```bash
-# ۱. ببینید چه فایل‌هایی تغییر کرده
+npm run build
+npm run lint
+```
+
+همچنین Console مرورگر دقیق‌ترین خطای runtime را نشان می‌دهد.
+
+---
+
+## نکته‌های توسعه
+
+- کامپوننت‌های React را با PascalCase نام‌گذاری کنید.
+- routeهای داینامیک را با `useParams` بخوانید.
+- اگر داده ممکن است پیدا نشود، قبل از رندر از `NotFound` یا پیام مناسب استفاده کنید.
+- برای لینک داخلی از `Link` یا `NavLink` از `react-router-dom` استفاده کنید.
+- تصاویر عمومی در مسیر `public/images/...` قرار دارند و با آدرس `/images/...` استفاده می‌شوند.
+- بعد از تغییرات مهم، `npm run build` را اجرا کنید.
+
+---
+
+## راهنمای Git
+
+```bash
 git status
-
-# ۲. فایل‌های تغییر یافته را آماده commit کنید
 git add .
-
-# ۳. یک commit با توضیح کوتاه بسازید
-git commit -m "توضیح تغییرات شما"
-
-# ۴. تغییرات را به GitHub بفرستید
+git commit -m "docs: update README"
 git push
 ```
 
-### مثال commitهای معمول
-
-```bash
-git commit -m "fix: رفع باگ صفحه Instructor"
-git commit -m "feat: افزودن کامپوننت Banner به CourseDetail"
-git commit -m "docs: به‌روزرسانی README"
-```
-
-### دریافت آخرین تغییرات از GitHub (اگر روی چند دستگاه کار می‌کنید)
-
-```bash
-git pull
-```
-
-### کلون پروژه روی کامپیوتر دیگر
+اگر پروژه را روی سیستم دیگر می‌گیرید:
 
 ```bash
 git clone https://github.com/Rezamoham11/my-app.git
@@ -373,14 +304,11 @@ npm install
 npm run dev
 ```
 
-### فایل‌هایی که آپلود نمی‌شوند
-
-طبق `.gitignore` این پوشه‌ها به GitHub نمی‌روند:
-
-- `node_modules/` — وابستگی‌ها (با `npm install` دوباره نصب می‌شوند)
-- `dist/` — خروجی build
-- فایل‌های `.local` و لاگ‌ها
-
 ---
 
-> این README بر اساس آخرین وضعیت پروژه به‌روزرسانی می‌شود. هر بار که تغییری اعمال شود، بخش **آخرین تغییرات** و سایر بخش‌های مرتبط به‌روز می‌شوند.
+## وضعیت فعلی
+
+- صفحه مدرسین و جزئیات مدرس اصلاح شده‌اند.
+- skills مدرسین کامل شده است.
+- README با UTF-8 بازنویسی شده است.
+- آخرین build موفق بوده است.
