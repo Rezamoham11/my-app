@@ -1,6 +1,8 @@
 import { FaTrash } from "react-icons/fa";
-
+import { useContext } from "react";
+import { CartContext } from "../../context/CartContext";
 export default function CartItem({ item }) {
+const{removeFromCart}=useContext(CartContext);
   return (
     <div className="flex items-center justify-between border-b pb-4">
       <div className="flex items-center gap-4">
@@ -21,7 +23,7 @@ export default function CartItem({ item }) {
         <p className="text-lg font-bold text-emerald-600">
           {item.price.toLocaleString("fa-IR")} تومان
         </p>
-        <button className="flex rounded items-center justify-center gap-2 text-white px-4 mt-3 py-2 text-sm bg-red-500 hover:bg-red-600 transition">
+        <button onClick={()=>removeFromCart(item.id)} className="flex rounded items-center justify-center gap-2 text-white px-4 mt-3 py-2 text-sm bg-red-500 hover:bg-red-600 transition">
           <FaTrash className="w-3 h-3" />
           <span>حذف از سبد خرید</span>
         </button>

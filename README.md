@@ -20,6 +20,15 @@ DevLearn یک پروژه‌ی **Single Page Application (SPA)** فارسی بر�
 | ۱۴۰۵/۰۴/۲۴ | `src/context/CartContext.jsx` | مدیریت سبد خرید با Context API پیاده‌سازی شد و state سبد خرید در سطح اپ مشترک گردید. |
 | ۱۴۰۵/۰۴/۲۴ | `src/components/ui/Basket.jsx` | تعداد آیتم‌های سبد خرید در آیکون سبد نمایش داده می‌شود. |
 | ۱۴۰۵/۰۴/۲۴ | `src/pages/Cart.jsx` و `src/components/cart/*` | صفحه سبد خرید با نمایش آیتم‌ها، قیمت هر مورد و خلاصه سفارش آماده شد. |
+| ۱۴۰۵/۰۴/۲۴ | `src/context/UserContext.jsx` | منطق لاگین با بررسی ایمیل و رمز عبور در Context پیاده‌سازی شد و اطلاعات کاربر ذخیره می‌شود. |
+| ۱۴۰۵/۰۴/۲۴ | `src/components/login/Form.jsx` | فرم ورود با مدیریت خطا، submit منطقی و هدایت به داشبورد تکمیل شد. |
+| ۱۴۰۵/۰۴/۲۴ | `src/components/register/Form.jsx` و `src/context/AuthContext.jsx` | فرم ثبت‌نام با stateهای مربوطه و Context جدید برای ثبت کاربر آماده شد. |
+| ۱۴۰۵/۰۴/۲۵ | `src/context/UserContext.jsx` | فیلد `purchasedCourses` به شیء کاربرِ لاگین‌شده اضافه شد تا دوره‌های خریداری‌شده در داشبورد قابل دسترس باشند. |
+| ۱۴۰۵/۰۴/۲۵ | `src/components/dashboard/Course.jsx` | فیلتر اشتباه `c.includes(course.id)` اصلاح شد به `courses.filter(c => purchasedCourses.includes(c.id))` و `key` به لیست اضافه شد. |
+| ۱۴۰۵/۰۴/۲۵ | `src/pages/UserDashboard.jsx` | صفحه ایندکس داشبورد کامل شد تا دوره‌های کاربر را مستقیماً در `/user-dashboard` نمایش دهد (به‌همراه پیام حالت خالی). |
+| ۱۴۰۵/۰۴/۲۵ | `src/main.jsx` | `AuthProvider` اضافی حذف شد تا تداخل دو Context (User و Auth) برطرف گردد؛ فقط `UserProvider` و `CartProvider` باقی ماندند. |
+| ۱۴۰۵/۰۴/۲۵ | `src/Layouts/Main/DashboardLayout.jsx` و `src/routes/Router.jsx` | غلط املایی `DashbordLayout` به `DashboardLayout` اصلاح شد (نام کامپوننت و importها). |
+| ۱۴۰۵/۰۴/۲۵ | Build | بعد از اصلاحات داشبورد، `npm run build` با موفقیت اجرا شد (۰ خطا). |
 
 ---
 
@@ -41,6 +50,67 @@ DevLearn یک پروژه‌ی **Single Page Application (SPA)** فارسی بر�
 2. داده‌ی دوره به `CartContext` ارسال می‌شود.
 3. `cartItems` در Provider به‌روز می‌شود.
 4. کامپوننت‌های Basket و Cart از همان state استفاده می‌کنند و اطلاعات را نمایش می‌دهند.
+
+---
+
+## منطق ورود و ثبت‌نام با Context API
+
+در این نسخه، فرآیند ورود و ثبت‌نام نیز به‌صورت منظم و قابل توسعه در سطح اپ پیاده‌سازی شده است.
+
+### کارهای انجام‌شده
+
+- در `src/context/UserContext.jsx` منطق احراز هویت برای ورود با بررسی ایمیل و رمز عبور ایجاد شد.
+- اطلاعات کاربر در state مدیریت می‌شود و در صورت ورود موفق، داده‌های کاربر در Context در دسترس قرار می‌گیرد.
+- فرم ورود در `src/components/login/Form.jsx` با مدیریت خطا و انتقال به صفحه داشبورد به‌روزرسانی شد.
+- فرم ثبت‌نام در `src/components/register/Form.jsx` به Context جدید در `src/context/AuthContext.jsx` متصل شد.
+- مسیر ورود موفق به صفحه `/user-dashboard` هدایت می‌شود.
+
+### جریان کار
+
+1. کاربر اطلاعات خود را در فرم ورود یا ثبت‌نام وارد می‌کند.
+2. داده‌ها به Context ارسال می‌شوند.
+3. اگر اطلاعات معتبر باشد، state کاربر پر می‌شود و برنامه به صفحه مربوطه هدایت می‌شود.
+4. در صورت خطا، پیام مناسب به کاربر نمایش داده می‌شود.
+
+---
+
+## داشبورد کاربر (User Dashboard)
+
+داشبورد کاربر از طریق مسیر `/user-dashboard` در دسترس است و با `ProtectedRoute` محافظت می‌شود (اگر کاربر لاگین نباشد به `/login` هدایت می‌شود). ساختار آن شامل یک سایدبار (`DashboardLayout`) و محتوای داینامیک با `Outlet` است.
+
+### کارهای انجام‌شده
+
+- **احراز هویت در داشبورد**: `ProtectedRoute` وضعیت لاگین را از `UserContext` می‌خواند و دسترسی غیرمجاز را مسدود می‌کند.
+- **نمایش دوره‌های خریداری‌شده**: در `src/pages/UserDashboard.jsx` و `src/components/dashboard/Course.jsx`، دوره‌های کاربر با فیلتر کردن `courses` بر اساس آرایه‌ی `purchasedCourses` (که از `UserContext` می‌آید) نمایش داده می‌شوند.
+- **ارسال `purchasedCourses` در هنگام لاگین**: در `src/context/UserContext.jsx`، هنگام ورود موفق فیلد `purchasedCourses` نیز از داده‌های کاربر (`users.js`) به Context ارسال می‌شود.
+- **صفحه ایندکس داشبورد**: `/user-dashboard` مستقیماً لیست دوره‌های کاربر را نمایش می‌دهد؛ همچنین زیرمسیر `/user-dashboard/course` همین کار را از طریق کامپوننت `Course.jsx` انجام می‌دهد.
+- **رفع تداخل Context**: `AuthProvider` اضافی از `main.jsx` حذف شد چون باعث سردرگمی بین دو منبع state کاربر (`UserContext` و `AuthContext`) می‌شد.
+
+### زیرمسیرهای داشبورد
+
+| مسیر | کامپوننت | وضعیت |
+| --- | --- | --- |
+| `/user-dashboard` (index) | `UserDashboard` | فعال — نمایش دوره‌های کاربر |
+| `/user-dashboard/course` | `dashboard/Course` | فعال — نمایش دوره‌ها با کارت و نوار پیشرفت |
+| `/user-dashboard/profile` | `dashboard/Profile` | خالی (فقط عنوان) |
+| `/user-dashboard/settings` | `dashboard/Setting` | خالی (فقط عنوان) |
+| `/user-dashboard/transactions` | `dashboard/Transaction` | خالی (فقط عنوان) |
+| `/user-dashboard/notifications` | `dashboard/Notification` | خالی (فقط عنوان) |
+
+### جریان کار
+
+1. کاربر وارد `/login` می‌شود و ایمیل/رمز را وارد می‌کند.
+2. `UserContext.isLogin` کاربر را در `users.js` پیدا می‌کند و state را شامل `purchasedCourses` ست می‌کند.
+3. کاربر به `/user-dashboard` هدایت می‌شود.
+4. `UserDashboard` آرایه‌ی `purchasedCourses` را از Context می‌خواند و دوره‌های مرتبط را از `courses.js` فیلتر و نمایش می‌دهد.
+
+### نمونه کاربر تست
+
+```txt
+ایمیل: ali.rezaei@example.com
+رمز:   123
+دوره‌های خریداری‌شده: 1 و 3
+```
 
 ---
 
@@ -94,6 +164,8 @@ npm run lint     # بررسی کد با ESLint
 - نمایش دوره‌های مرتبط با هر مدرس بر اساس `teacherId`
 - صفحه مقاله‌ها و جزئیات مقاله
 - صفحات ورود، ثبت‌نام، سبد خرید و داشبورد کاربر
+- منطق احراز هویت با Context برای ورود و ثبت‌نام
+- داشبورد کاربر با نمایش دوره‌های خریداری‌شده (محافظت‌شده با ProtectedRoute)
 - مدیریت مسیرهای اشتباه با صفحه `NotFound`
 
 ---
@@ -168,7 +240,12 @@ src/
 | `/cart` | `Cart` | سبد خرید |
 | `/login` | `LoginPage` | ورود |
 | `/register` | `RegisterPage` | ثبت‌نام |
-| `/user-dashboard` | `UserDashboard` | داشبورد کاربر |
+| `/user-dashboard` | `UserDashboard` | داشبورد کاربر (لیست دوره‌ها) |
+| `/user-dashboard/course` | `Course` | دوره‌های خریداری‌شده |
+| `/user-dashboard/profile` | `Profile` | پروفایل (در حال تکمیل) |
+| `/user-dashboard/settings` | `Setting` | تنظیمات (در حال تکمیل) |
+| `/user-dashboard/transactions` | `Transaction` | تراکنش‌ها (در حال تکمیل) |
+| `/user-dashboard/notifications` | `Notification` | اعلان‌ها (در حال تکمیل) |
 | `*` | `NotFound` | مسیرهای نامعتبر |
 
 ---
@@ -190,6 +267,7 @@ const { instructorId } = useParams();
 ```
 
 بعد با همان مقدار، مدرس مورد نظر از `teachers.js` پیدا می‌شود:
+
 
 ```jsx
 const teacher = teachers.find((item) => item.id === Number(instructorId));
@@ -288,14 +366,26 @@ npm run lint
 
 ## راهنمای Git
 
+### 1) مشاهده تغییرات
+
 ```bash
 git status
-git add .
-git commit -m "docs: update README"
-git push
 ```
 
-اگر پروژه را روی سیستم دیگر می‌گیرید:
+### 2) ثبت تغییرات
+
+```bash
+git add .
+git commit -m "docs: update README"
+```
+
+### 3) ارسال به GitHub
+
+```bash
+git push origin main
+```
+
+### 4) دریافت نسخه‌ی پروژه از GitHub روی سیستم دیگر
 
 ```bash
 git clone https://github.com/Rezamoham11/my-app.git
@@ -304,11 +394,72 @@ npm install
 npm run dev
 ```
 
+> اگر روی شاخه‌ای دیگر کار می‌کنید، به‌جای `main` از نام شاخه‌ی خود استفاده کنید.
+
 ---
 
 ## وضعیت فعلی
 
 - صفحه مدرسین و جزئیات مدرس اصلاح شده‌اند.
-- skills مدرسین کامل شده است.
-- README با UTF-8 بازنویسی شده است.
-- آخرین build موفق بوده است.
+- مهارت‌های مدرسین کامل شده‌اند.
+- سبد خرید با Context API پیاده‌سازی شده است.
+- ذخیره سبد خرید در `localStorage` با `useEffect` فعال است (بازیابی خودکار در لود).
+- آیتم‌های سبد خرید در صفحه Cart نمایش داده می‌شوند.
+- حذف آیتم از سبد خرید فعال شده است.
+- خلاصه سفارش با تعداد آیتم‌ها و مبلغ قابل پرداخت به‌روز می‌شود.
+- منطق ورود با Context و داده‌های کاربر پیاده‌سازی شده است.
+- فرم ورود با مدیریت خطا و هدایت به داشبورد آماده شده است.
+- فرم ثبت‌نام با Context جدید و state مربوطه پیاده‌سازی شده است.
+- داشبورد کاربر با `ProtectedRoute` محافظت می‌شود.
+- صفحات ورود و ثبت‌نام با `ProtectedGuest` محافظت می‌شوند (اگر کاربر لاگین باشد به داشبورد هدایت می‌شود).
+- دوره‌های خریداری‌شده در `/user-dashboard` و `/user-dashboard/course` نمایش داده می‌شوند.
+- فیلد `purchasedCourses` در هنگام لاگین به Context ارسال می‌شود.
+- سایدبار داشبورد (`DashboardLayout`) با `NavLink` فعال و `Outlet` برای محتوای داینامیک.
+- تداخل `AuthProvider` و `UserProvider` برطرف شده است (فقط `UserProvider` باقی ماند).
+- غلط املایی `DashbordLayout` به `DashboardLayout` اصلاح شد.
+- **پیاده‌سازی کامل:** صفحات خالی داشبورد به صفحات کامل تبدیل شده‌اند:
+  - `src/components/dashboard/Course.jsx`: نمایش دوره‌های خریداری‌شده با کارت و نوار پیشرفت
+  - `src/components/dashboard/Profile.jsx`: صفحه پروفایل کامل با اطلاعات کاربر و پیام حالت خالی
+  - `src/components/dashboard/Setting.jsx`: صفحه تنظیمات کاربر
+  - `src/components/dashboard/Transaction.jsx`: نمایش تاریخچه تراکنش‌ها
+  - `src/components/dashboard/Notification.jsx`: لیست اعلان‌ها
+- **فرم‌های احراز هویت کامل:**
+  - `src/components/login/Form.jsx`: فرم ورود کامل با مدیریت خطا و هدایت به داشبورد
+  - `src/components/register/Form.jsx`: فرم ثبت‌نام با تأیید رمز عبور، fullName و state مربوطه
+- **Contextهای احراز هویت کامل:**
+  - `src/context/UserContext.jsx`: احراز هویت لاگین با localStorage و ذخیره purchasedCourses
+  - `src/context/AuthContext.jsx`: Context جداگانه برای ثبت‌نام (قبلاً AuthProvider اضافی بود که بعداً حذف شد)
+- **آپدیت Routes:**
+  - `src/routes/Router.jsx`: تمام مسیرهای جدید اضافه شده (dashboard profile، transactions، notifications، settings)
+- **به‌روزرسانی Pages:**
+  - `src/pages/UserDashboard.jsx`: نمایش مستقیم دوره‌های کاربر
+  - `src/pages/LoginPage.jsx` و `src/pages/RegisterPage.jsx`: استفاده کامل از فرم‌های جدید
+- README به‌روزرسانی و روشن‌تر شده است.
+- آخرین build با موفقیت اجرا شده است.
+
+### باگ شناخته‌شده
+
+- در `src/context/UserContext.jsx`، دستور `localStorage.setItem` بعد از `return` قرار گرفته و هیچ‌وقت اجرا نمی‌شود. ذخیره کاربر در `localStorage` هنوز فعال نیست.
+
+---
+
+## مواردی که در دوره خوانده شده ولی هنوز در پروژه پیاده نشده
+
+| مورد | توضیح | وضعیت |
+| --- | --- | --- |
+| `useEffect` برای localStorage کاربر | ذخیره و بازیابی اطلاعات کاربر در لود | باگ دارد (ست‌آیتم بعد از ریترن) |
+| `useReducer` | state پیچیده‌تر سبد خرید یا داشبورد | فعلاً useState است |
+| `useRef` | دسترسی به DOM یا جلوگیری از re-render | فعلاً استفاده نشده |
+| Custom Hooks (`useAuth`, `useCart`) | استخراج منطق به هوک‌های قابل استفاده مجدد | فعلاً داخل Context هست |
+| `React-Hook-Form` + `Yup` | اعتبارسنجی حرفه‌ای فرم‌ها | فعلاً اعتبارسنجی دستی است |
+| صفحات خالی داشبورد | Profile, Settings, Transactions, Notifications | **همه کامل شده‌اند** |
+
+---
+
+## مسیر پیشنهادی تکمیل پروژه (بر اساس دوره)
+
+1. رفع باگ `localStorage` در `UserContext` و ذخیره‌ی کامل کاربر در `localStorage`.
+2. ساخت Custom Hooks مثل `useAuth` و `useCart` (فصل ۱۲).
+3. ارتقای `CartContext` به `useReducer` (فصل ۱۳).
+4. تکمیل فرم‌های داشبورد با `React-Hook-Form` + `Yup` (فصل ۱۰).
+5. (DONE) پیاده‌سازی صفحات خالی داشبورد (Profile, Settings, Transactions, Notifications).

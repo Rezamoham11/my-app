@@ -1,9 +1,7 @@
 import AboutMe from "../components/commons/about/AboutMe";
 
 const About = () => {
-  return (
-   <AboutMe/>
-  );
+  return <AboutMe />;
 };
 
 export default About;
